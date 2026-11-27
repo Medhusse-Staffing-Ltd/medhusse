@@ -1,7 +1,7 @@
 // ===== Medhusse Staffing Solutions: site script =====
 
-// TODO: set the company's real email address here (also update index.html).
-const CONTACT_EMAIL = "contact@yourdomain.com";
+// Company email address (also shown in index.html).
+const CONTACT_EMAIL = "contact@medhusse.com";
 
 // Footer year
 document.getElementById("year").textContent = new Date().getFullYear();
