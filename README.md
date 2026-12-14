@@ -41,42 +41,54 @@ python3 -m http.server 8000
 
 and visit http://localhost:8000.
 
-## Publish on GitHub Pages
+## Hosting
 
-1. Create a new, empty repository on GitHub (e.g. `medhusse-website`).
-2. Push this repository (it is already initialised, on branch `master`):
-   ```bash
-   git remote add origin https://github.com/<your-username>/medhusse-website.git
-   git push -u origin master
-   ```
-3. On GitHub: **Settings → Pages → Build and deployment → Source: Deploy from a branch**, choose `master` and `/ (root)`, then **Save**.
-4. After a minute or two the site is live at `https://<your-username>.github.io/medhusse-website/`.
+The site is served by GitHub Pages from this repository:
 
-## Custom domain: medhusse.com
+| | |
+|---|---|
+| Repository | [Medhusse-Staffing-Ltd/medhusse](https://github.com/Medhusse-Staffing-Ltd/medhusse) (public) |
+| Source | branch `main`, folder `/ (root)` |
+| Live site | <https://medhusse.com> (`www.medhusse.com` redirects to it) |
+| HTTPS | certificate issued by GitHub, **Enforce HTTPS** on |
 
-The `CNAME` file in this repository already tells GitHub Pages to serve the site at `medhusse.com`.
+### Publishing changes
 
-1. **Verify the domain with GitHub first** (prevents someone else from claiming it on their own Pages site):
-   GitHub profile → **Settings → Pages → Add a domain** → enter `medhusse.com`, then add the TXT record GitHub shows you at your registrar and click **Verify**.
-2. **Add DNS records at your domain registrar** (GoDaddy, Hostinger, etc.):
+Every push to `main` triggers a GitHub Pages build; the change is live within a minute or two.
 
-   | Type | Host / Name | Value |
-   |---|---|---|
-   | A | `@` | `185.199.108.153` |
-   | A | `@` | `185.199.109.153` |
-   | A | `@` | `185.199.110.153` |
-   | A | `@` | `185.199.111.153` |
-   | AAAA | `@` | `2606:50c0:8000::153` |
-   | AAAA | `@` | `2606:50c0:8001::153` |
-   | AAAA | `@` | `2606:50c0:8002::153` |
-   | AAAA | `@` | `2606:50c0:8003::153` |
-   | CNAME | `www` | `<your-username>.github.io` |
+```bash
+git add -A
+git commit -m "Describe the change"
+git push origin main
+```
 
-   Remove any other A, AAAA or CNAME records for `@` and `www` (e.g. the registrar's "parked" page). Do **not** touch MX records if the domain is used for email.
-   The AAAA (IPv6) records are optional but recommended.
-3. In the repository: **Settings → Pages → Custom domain** should show `medhusse.com` (from the `CNAME` file). If not, enter it and save.
-4. DNS changes can take from a few minutes up to 24 hours. Once GitHub shows the DNS check as successful, tick **Enforce HTTPS**.
-5. The site will then be live at <https://medhusse.com>, and `www.medhusse.com` will redirect to it.
+Build status: repository **Actions** tab (workflow `pages-build-deployment`) or **Settings → Pages**.
 
-Check these values against GitHub's current guide before adding them:
-<https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site>
+### Custom domain: medhusse.com
+
+The domain is registered at GoDaddy (nameservers `ns35`/`ns36.domaincontrol.com`). DNS records:
+
+| Type | Name | Value |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| CNAME | `www` | `medhusse-staffing-ltd.github.io` |
+
+Notes:
+
+- Keep GoDaddy **domain forwarding** and the **parked page** turned off: they override the A records with GoDaddy's own addresses (`3.33.130.190`, `15.197.148.33`).
+- Do not delete or rename the `CNAME` file. It holds the custom domain; GitHub also rewrites it when the domain is changed under **Settings → Pages**.
+- Do not touch MX/TXT records used for email (`contact@medhusse.com`).
+- Optional IPv6: AAAA records for `@` pointing to `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
+- Still to do: verify `medhusse.com` for the organization (**Organization Settings → Pages → Add a domain**, then add the TXT record GitHub shows at GoDaddy). This stops anyone else from claiming the domain on their own Pages site.
+
+Check DNS from a terminal:
+
+```bash
+dig +short A medhusse.com
+dig +short CNAME www.medhusse.com
+```
+
+GitHub's guide: <https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site>
