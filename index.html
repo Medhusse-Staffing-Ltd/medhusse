@@ -256,8 +256,7 @@
           <p>We regularly have openings in AI training, data annotation, technology and specialist domains. Send us your CV and tell us which kind of work you are interested in.</p>
         </div>
         <div class="candidate-actions">
-          <a class="btn btn-primary" data-email-link data-subject="Job application" href="#">Email your CV</a>
-          <a class="btn btn-ghost" href="#contact" data-prefill="candidate">Send a message</a>
+          <a class="btn btn-primary" data-email-template="candidate" href="mailto:contact@medhusse.com">Email your CV</a>
         </div>
       </div>
     </section>
@@ -268,68 +267,27 @@
         <div>
           <p class="eyebrow">Contact</p>
           <h2>Let's talk about your hiring needs</h2>
-          <p>Fill in the form and we will get back to you within one business day.</p>
-
-          <ul class="contact-list">
-            <li>
-              <svg viewBox="0 0 24 24"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L4.5 7v.3L12 12.5l7.5-5.2V7L12 12.2Z"/></svg>
-              <a data-email-link href="#" class="email-text">contact@medhusse.com</a>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1l-2.25 2.2Z"/></svg>
-              <!-- TODO: replace with real phone -->
-              <a href="tel:+910000000000">+91 00000 00000</a>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7Zm0 4.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5Z"/></svg>
-              <!-- TODO: replace with real address -->
-              <span>City, State, India</span>
-            </li>
-          </ul>
+          <p>Email us using one of the buttons and we will get back to you within one business day.</p>
         </div>
 
         <!--
-          The form posts to Formspree (free, works on GitHub Pages).
-          Replace YOUR_FORM_ID with your own ID from https://formspree.io.
-          Until then, submitting opens the visitor's email app instead.
+          Each button opens an email with the matching template filled in.
+          To change what is asked, edit EMAIL_TEMPLATES in assets/js/main.js.
         -->
-        <form class="contact-form" id="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
-          <div class="field-row">
-            <label>Your name
-              <input type="text" name="name" required autocomplete="name">
-            </label>
-            <label>Email
-              <input type="email" name="email" required autocomplete="email">
-            </label>
+        <div class="enquiry-panel">
+          <div class="enquiry" id="employer-enquiry">
+            <h3>I'm hiring</h3>
+            <p>Opens an email with the details we need already listed. Fill it in and press send.</p>
+            <a class="btn btn-primary btn-block" data-email-template="employer" href="mailto:contact@medhusse.com">Email a hiring enquiry</a>
+            <p class="gmail-alt">Use Gmail in your browser? <a data-gmail-template="employer" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contact@medhusse.com" target="_blank" rel="noopener">Open in Gmail</a></p>
           </div>
-          <div class="field-row">
-            <label>Organisation <span class="opt">(optional)</span>
-              <input type="text" name="organisation" autocomplete="organization">
-            </label>
-            <label>I am
-              <select name="enquiry_type" id="enquiry-type">
-                <option value="Employer - hiring">An employer looking to hire</option>
-                <option value="Candidate - looking for work">A candidate looking for work</option>
-                <option value="Other">Something else</option>
-              </select>
-            </label>
+          <div class="enquiry" id="candidate-enquiry">
+            <h3>I'm looking for work</h3>
+            <p>Opens an email with the details we need already listed. Fill it in, attach your CV and press send.</p>
+            <a class="btn btn-primary btn-block" data-email-template="candidate" href="mailto:contact@medhusse.com">Email your CV</a>
+            <p class="gmail-alt">Use Gmail in your browser? <a data-gmail-template="candidate" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=contact@medhusse.com" target="_blank" rel="noopener">Open in Gmail</a></p>
           </div>
-          <label>Engagement type
-            <select name="engagement">
-              <option>Not sure yet</option>
-              <option>Freelance</option>
-              <option>Contract, part-time</option>
-              <option>Contract, full-time</option>
-              <option>Permanent, full-time</option>
-            </select>
-          </label>
-          <label>Message
-            <textarea name="message" rows="5" required placeholder="Role, skills, number of people, start date..."></textarea>
-          </label>
-          <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button type="submit" class="btn btn-primary btn-block">Send enquiry</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
+        </div>
       </div>
     </section>
   </main>
