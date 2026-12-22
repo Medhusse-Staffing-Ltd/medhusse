@@ -263,46 +263,16 @@ a:hover { text-decoration: underline; }
 
 /* ----- Contact ----- */
 .contact-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 60px; align-items: start; }
-.contact-list { list-style: none; padding: 0; margin: 28px 0 0; }
-.contact-list li { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; color: var(--ink); }
-.contact-list svg { width: 22px; height: 22px; fill: var(--teal); flex: none; }
 
-.contact-form {
+.enquiry-panel {
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 18px;
   padding: 30px;
   box-shadow: var(--shadow);
-  display: grid; gap: 16px;
 }
-.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-.contact-form label { display: grid; gap: 6px; font-weight: 600; font-size: 0.9rem; color: var(--ink); }
-.opt { font-weight: 400; color: var(--muted); }
-.contact-form input,
-.contact-form select,
-.contact-form textarea {
-  font: inherit;
-  font-weight: 400;
-  color: var(--ink);
-  width: 100%;
-  padding: 11px 13px;
-  border: 1px solid #cbd5e1;
-  border-radius: 10px;
-  background: #fff;
-  transition: border-color .15s, box-shadow .15s;
-}
-.contact-form textarea { resize: vertical; }
-.contact-form input:focus,
-.contact-form select:focus,
-.contact-form textarea:focus {
-  outline: none;
-  border-color: var(--teal);
-  box-shadow: 0 0 0 3px rgba(13,148,136,.18);
-}
-.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-.form-status { margin: 0; font-size: 0.92rem; min-height: 1.4em; }
-.form-status.ok { color: var(--teal-dark); }
-.form-status.err { color: #b91c1c; }
+.enquiry + .enquiry { margin-top: 26px; padding-top: 26px; border-top: 1px solid var(--line); }
+.gmail-alt { margin: 12px 0 0; font-size: 0.92rem; text-align: center; }
 
 /* ----- Footer ----- */
 .site-footer { background: var(--navy); color: #cbd5e1; padding: 60px 0 0; }
@@ -352,8 +322,8 @@ a:hover { text-decoration: underline; }
   .container { padding: 0 16px; }
   .hero { padding: 60px 0 70px; }
   .section { padding: 64px 0; }
-  .card-grid.four, .card-grid.three, .steps, .why-list, .field-row { grid-template-columns: 1fr; }
-  .contact-form { padding: 22px; }
+  .card-grid.four, .card-grid.three, .steps, .why-list { grid-template-columns: 1fr; }
+  .enquiry-panel { padding: 22px; }
   .hero-actions .btn, .candidate-actions .btn { flex: 1 1 100%; }
 }
 

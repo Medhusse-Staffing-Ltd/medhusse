@@ -22,64 +22,51 @@ nav.querySelectorAll("a").forEach((a) =>
   })
 );
 
-// Email links (single source of truth for the address)
-document.querySelectorAll("[data-email-link]").forEach((a) => {
-  const subject = a.dataset.subject ? `?subject=${encodeURIComponent(a.dataset.subject)}` : "";
-  a.href = `mailto:${CONTACT_EMAIL}${subject}`;
-  if (a.classList.contains("email-text")) a.textContent = CONTACT_EMAIL;
+// Emails opened by the enquiry buttons. Edit the text here to change what is asked.
+const EMAIL_TEMPLATES = {
+  employer: {
+    subject: "Hiring enquiry",
+    lines: [
+      "Name:",
+      "Organisation:",
+      "Role(s) needed:",
+      "Number of people:",
+      "Engagement type (freelance / contract / permanent):",
+      "Start date:",
+      "Other details:",
+    ],
+  },
+  candidate: {
+    subject: "Job application",
+    lines: [
+      "Name:",
+      "Phone:",
+      "Role / skills:",
+      "Years of experience:",
+      "Engagement type (freelance / contract / permanent):",
+      "Available from:",
+      "",
+      "(Please attach your CV)",
+    ],
+  },
+};
+
+// Encoded subject and body; email line breaks must be CRLF (RFC 6068)
+const encodeTemplate = (name) => {
+  const { subject, lines } = EMAIL_TEMPLATES[name];
+  return { subject: encodeURIComponent(subject), body: encodeURIComponent(lines.join("\r\n")) };
+};
+
+// Main buttons: open the visitor's default email app
+document.querySelectorAll("[data-email-template]").forEach((a) => {
+  const { subject, body } = encodeTemplate(a.dataset.emailTemplate);
+  a.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
 });
 
-// "Send a message" from the candidates section pre-selects the candidate option
-document.querySelectorAll('[data-prefill="candidate"]').forEach((a) =>
-  a.addEventListener("click", () => {
-    document.getElementById("enquiry-type").value = "Candidate - looking for work";
-  })
-);
-
-// Contact form
-const form = document.getElementById("contact-form");
-const status = form.querySelector(".form-status");
-
-form.addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const data = new FormData(form);
-  if (data.get("_gotcha")) return; // spam bot filled the hidden field
-
-  // Formspree not configured yet: fall back to the visitor's email app.
-  if (form.action.includes("YOUR_FORM_ID")) {
-    const body = [
-      `Name: ${data.get("name")}`,
-      `Email: ${data.get("email")}`,
-      `Organisation: ${data.get("organisation") || "-"}`,
-      `I am: ${data.get("enquiry_type")}`,
-      `Engagement: ${data.get("engagement")}`,
-      "",
-      data.get("message"),
-    ].join("\n");
-    window.location.href =
-      `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent("Website enquiry: " + data.get("enquiry_type"))}` +
-      `&body=${encodeURIComponent(body)}`;
-    return;
-  }
-
-  const btn = form.querySelector("button[type=submit]");
-  btn.disabled = true;
-  status.className = "form-status";
-  status.textContent = "Sending...";
-  try {
-    const res = await fetch(form.action, {
-      method: "POST",
-      body: data,
-      headers: { Accept: "application/json" },
-    });
-    if (!res.ok) throw new Error(res.statusText);
-    form.reset();
-    status.classList.add("ok");
-    status.textContent = "Thank you! We will get back to you soon.";
-  } catch {
-    status.classList.add("err");
-    status.textContent = `Sorry, something went wrong. Please email us at ${CONTACT_EMAIL}.`;
-  } finally {
-    btn.disabled = false;
-  }
+// Gmail links: for visitors who have no email app set up
+document.querySelectorAll("[data-gmail-template]").forEach((a) => {
+  const { subject, body } = encodeTemplate(a.dataset.gmailTemplate);
+  a.href =
+    "https://mail.google.com/mail/?view=cm&fs=1" +
+    `&to=${encodeURIComponent(CONTACT_EMAIL)}&su=${subject}&body=${body}`;
 });
